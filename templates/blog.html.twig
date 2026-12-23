@@ -1,63 +1,44 @@
 {% extends 'partials/base.html.twig' %}
-{% set blog_image = page.media.images[page.header.hero_image] ?: page.media.images|first %}
+{% set grid_size = theme_var('grid-size') %}
 {% set collection = page.collection() %}
-{% set blog = page.find(header_var('blog_url')|defined(theme_var('blog-page'))) %}
-{% set show_breadcrumbs = header_var('show_breadcrumbs', [page, blog])|defined(true) %}
-{% set show_sidebar = header_var('show_sidebar', [page, blog])|defined(true)  %}
-{% set show_pagination = header_var('show_pagination', [page, blog])|defined(true) %}
-
-{% block stylesheets %}
-    {% do assets.addCss('theme://css/bricklayer.css') %}
-    {{ parent() }}
-{% endblock %}
-
-{% block javascripts %}
-    {{ parent() }}
-    {% do assets.add('theme://js/bricklayer.min.js') %}
-    {% do assets.add('theme://js/scopedQuerySelectorShim.min.js') %}
-{% endblock %}
-
 
 {% block hero %}
-    {% include 'partials/hero.html.twig' with {id: 'blog-hero', content: page.content, hero_image: blog_image} %}
-{% endblock %}
-
-{% block body %}
-    <section id="body-wrapper" class="section blog-listing">
-        <section class="container {{ grid_size }}">
-
-        {% if show_breadcrumbs and config.plugins.breadcrumbs.enabled %}
-            {% include 'partials/breadcrumbs.html.twig' %}
+<section class="page-hero">
+    <div class="container {{ grid_size }}">
+        <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+            <a href="{{ home_url }}">Startseite</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ page.title }}</span>
+        </nav>
+        <h1>{{ page.title }}</h1>
+        {% if page.header.subtitle %}
+            <p class="page-hero__subtitle">{{ page.header.subtitle }}</p>
         {% endif %}
-
-        {% embed 'partials/layout.html.twig' with {blog: page} %}
-            {% block item %}
-
-                <div class="bricklayer">
-                {% for child in collection %}
-                    {% include 'partials/blog-list-item.html.twig' with {blog: page, page: child} %}
-                {% endfor %}
-                </div>
-
-                {% if show_pagination and config.plugins.pagination.enabled and collection.params.pagination %}
-                    <div id="listing-footer">
-                        {% include 'partials/pagination.html.twig' with {base_url: page.url, pagination: collection.params.pagination} %}
-                    </div>
-                {% endif %}
-
-            {% endblock %}
-
-            {% block sidebar %}
-                {% include 'partials/sidebar.html.twig' %}
-            {% endblock %}
-        {% endembed %}
-        </section>
-    </section>
-    <script>
-        //Bricklayer
-        var bricklayer = new Bricklayer(document.querySelector('.bricklayer'))
-    </script>
+    </div>
+</section>
 {% endblock %}
 
-
-
+{% block content %}
+<div class="blog-listing">
+    <div class="blog-grid">
+        {% for child in collection %}
+            {% set image = child.media.images|first %}
+            <article class="post-card">
+                {% if image %}
+                    <a href="{{ child.url }}" class="post-card__media" tabindex="-1" aria-hidden="true">
+                        <img src="{{ image.cropZoom(900, 560).url }}" alt="" width="900" height="560" loading="lazy" decoding="async">
+                    </a>
+                {% endif %}
+                <div class="post-card__body">
+                    {% if child.header.date %}
+                        <span class="post-card__meta">{{ child.header.date|date('d.m.Y') }}</span>
+                    {% endif %}
+                    <h2><a href="{{ child.url }}">{{ child.title }}</a></h2>
+                    <p>{{ child.content|striptags|trim|slice(0, 190) }}{% if child.content|striptags|trim|length > 190 %}…{% endif %}</p>
+                    <a href="{{ child.url }}" class="text-link">Weiterlesen <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

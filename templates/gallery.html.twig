@@ -1,0 +1,24 @@
+{% extends 'partials/base.html.twig' %}
+{% set grid_size = theme_var('grid-size') %}
+
+{% block hero %}
+<section class="page-hero page-hero--gallery">
+    <div class="container {{ grid_size }}">
+        <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+            <a href="{{ home_url }}">Startseite</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ page.title }}</span>
+        </nav>
+        <h1>{{ page.title }}</h1>
+        {% if page.header.subtitle %}
+            <p class="page-hero__subtitle">{{ page.header.subtitle }}</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<article class="gallery-page">
+    {{ page.content|raw|lorenz_gallery }}
+</article>
+{% endblock %}

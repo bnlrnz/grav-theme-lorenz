@@ -1,41 +1,46 @@
 {% extends 'partials/base.html.twig' %}
-{% set blog = page.find(header_var('blog_url')|defined(theme_var('blog-page'))) %}
-{% set show_breadcrumbs = header_var('show_breadcrumbs', [page, blog])|defined(true) %}
-{% set show_sidebar = header_var('show_sidebar', [page, blog])|defined(true)  %}
-{% set show_pagination = header_var('show_pagination', [page, blog])|defined(true) %}
-{% set hero_image_name = page.header.hero_image %}
+{% set grid_size = theme_var('grid-size') %}
+{% set blog = page.find('/blog') %}
 
 {% block hero %}
-    {% if hero_image_name %}
-        {% set hero_image = page.media[hero_image_name] %}
-        {% set content %}
-            <h1>{{ page.title }}</h1>
-            <h2>{{ page.header.subtitle }}</h2>
-            {% include 'partials/blog/date.html.twig' %}
-            {% include 'partials/blog/taxonomy.html.twig' %}
-        {% endset %}
-        {% include 'partials/hero.html.twig' with {id: 'blog-hero'} %}
-
-    {% endif %}
+<section class="page-hero page-hero--post">
+    <div class="container {{ grid_size }}">
+        <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+            <a href="{{ home_url }}">Startseite</a>
+            <span aria-hidden="true">/</span>
+            {% if blog %}<a href="{{ blog.url }}">Blog</a><span aria-hidden="true">/</span>{% endif %}
+            <span aria-current="page">Beitrag</span>
+        </nav>
+        <h1>{{ page.title }}</h1>
+        <div class="post-meta">
+            {% if page.header.date %}
+                <span><i class="fa fa-calendar" aria-hidden="true"></i> {{ page.header.date|date('d.m.Y') }}</span>
+            {% endif %}
+            {% if page.taxonomy.tag %}
+                <span class="post-meta__tags">
+                    {% for tag in page.taxonomy.tag %}
+                        <a href="{{ blog.url|rtrim('/') }}/tag{{ config.system.param_sep }}{{ tag }}">{{ tag }}</a>
+                    {% endfor %}
+                </span>
+            {% endif %}
+        </div>
+    </div>
+</section>
 {% endblock %}
 
-{% block body %}
-<section id="body-wrapper" class="section blog-listing">
-    <section class="container {{ grid_size }}">
+{% block content %}
+<article class="prose post-content">
+    {{ page.content|raw }}
+</article>
 
-        {% if show_breadcrumbs and config.plugins.breadcrumbs.enabled %}
-            {% include 'partials/breadcrumbs.html.twig' %}
-        {% endif %}
-
-        {% embed 'partials/layout.html.twig' %}
-            {% block item %}
-                {% include 'partials/blog-item.html.twig' %}
-            {% endblock %}
-            {% block sidebar %}
-                {% include 'partials/sidebar.html.twig' %}
-            {% endblock %}
-        {% endembed %}
-
-    </section>
-</section>
+<nav class="post-nav" aria-label="Weitere Beiträge">
+    {% if not page.isLast %}
+        <a class="post-nav__prev" href="{{ page.prevSibling.url }}"><span aria-hidden="true">←</span> Vorheriger Beitrag</a>
+    {% else %}
+        <span></span>
+    {% endif %}
+    {% if not page.isFirst %}
+        <a class="post-nav__next" href="{{ page.nextSibling.url }}">Nächster Beitrag <span aria-hidden="true">→</span></a>
+    {% endif %}
+</nav>
 {% endblock %}

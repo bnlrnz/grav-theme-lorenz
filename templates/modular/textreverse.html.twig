@@ -1,17 +1,19 @@
 {% set grid_size = theme_var('grid-size') %}
 {% set image = page.media.images|first %}
+{% set align = page.header.image_align|default('right') %}
+{% set section_id = page.menu|hyphenize %}
 
-<section id="modular-text" class="section {{ page.header.class}} bg-gray">
-    <section class="container {{ grid_size }}">
-        <div class="columns">
-            <div class="column col-6 col-md-12">
-                {% if image %}
-                    {{ image.html('','','align-'~page.header.image_align) }}
-                {% endif %}
+<section id="{{ section_id }}" class="section section-split {{ page.header.class }}">
+    <div class="container {{ grid_size }}">
+        <div class="split {{ align == 'left' ? 'split--media-left' : 'split--media-right' }}">
+            <div class="split__content">
+                {{ content|raw }}
             </div>
-            <div class="column col-6 col-md-12">
-                {{ content }}
+            {% if image %}
+            <div class="split__media">
+                <img src="{{ image.cropZoom(900, 1080).url }}" alt="{{ page.title|e('html_attr') }}" width="900" height="1080" loading="lazy" decoding="async">
             </div>
+            {% endif %}
         </div>
-    </section>
+    </div>
 </section>

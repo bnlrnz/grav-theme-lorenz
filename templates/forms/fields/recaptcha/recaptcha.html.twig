@@ -1,0 +1,41 @@
+{% extends "forms/field.html.twig" %}
+
+{% block label %}{% endblock %}
+
+{% block input %}
+    {% set config = grav.config %}
+    {% set formId = form.id ?: form.name %}
+    {% set site_key = field.recaptcha_site_key ?? config.plugins.form.recaptcha.site_key %}
+    {% set version = field.recaptcha_version ?? config.plugins.form.recaptcha.version ?? '3' %}
+    {% set action = (page.route|trim('/') ~ '-' ~ form.name)|underscorize|md5 %}
+
+    {% if not site_key %}
+        <div class="form-error">Google reCAPTCHA ist für diese Website noch nicht konfiguriert. Bitte schreiben Sie direkt an <a href="mailto:kontakt@lorenzjoerg.de">kontakt@lorenzjoerg.de</a>.</div>
+    {% else %}
+        <div class="recaptcha-gate"
+             data-lorenz-recaptcha
+             data-form-id="{{ formId }}"
+             data-site-key="{{ site_key }}"
+             data-action="{{ action }}"
+             data-version="{{ version }}">
+            <label class="recaptcha-gate__consent">
+                <input type="checkbox" class="recaptcha-gate__checkbox" data-recaptcha-consent>
+                <span>
+                    Ich willige ein, dass zur Spam-Abwehr beim Absenden dieses Formulars
+                    Google reCAPTCHA geladen und genutzt wird. Dabei werden Daten an
+                    Google Ireland Limited übertragen und können in die USA übermittelt
+                    werden. Weitere Informationen und Widerrufsmöglichkeiten finden Sie in
+                    der <a href="{{ url('datenschutz') }}" target="_blank" rel="noopener">Datenschutzerklärung</a>.
+                </span>
+            </label>
+            <div class="recaptcha-gate__status" data-recaptcha-status role="status" aria-live="polite">
+                Google reCAPTCHA wird erst nach Ihrer Einwilligung geladen.
+            </div>
+            <input type="hidden" name="data[token]" value="" data-recaptcha-token>
+            <input type="hidden" name="data[action]" value="{{ action }}">
+            <noscript>
+                <p class="form-error">Für das Kontaktformular ist JavaScript erforderlich. Bitte schreiben Sie alternativ direkt an <a href="mailto:kontakt@lorenzjoerg.de">kontakt@lorenzjoerg.de</a>.</p>
+            </noscript>
+        </div>
+    {% endif %}
+{% endblock %}

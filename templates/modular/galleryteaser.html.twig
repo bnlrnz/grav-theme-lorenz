@@ -1,0 +1,26 @@
+{% set grid_size = theme_var('grid-size') %}
+{% set section_id = page.menu|hyphenize %}
+{% set gallery_page = page.find('/galerie') %}
+{% set featured = page.header.featured|default([]) %}
+
+{% if gallery_page %}
+<section id="{{ section_id }}" class="section section-gallery-teaser">
+    <div class="container {{ grid_size }}">
+        <div class="section-head section-head--split">
+            <div>
+                {{ content|raw }}
+            </div>
+        </div>
+        <div class="teaser-grid">
+            {% for name in featured %}
+                {% set image = gallery_page.media[name] %}
+                {% if image %}
+                <a href="{{ gallery_page.url }}" class="teaser-tile" aria-label="Zur Galerie">
+                    <img src="{{ image.cropZoom(600, 450).url }}" alt="" width="600" height="450" loading="lazy" decoding="async">
+                </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

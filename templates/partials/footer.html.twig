@@ -1,5 +1,38 @@
-<section id="footer" class="section bg-gray">
-    <section class="container {{ grid_size }}">
-        <p><a href="https://getgrav.org">Grav</a> was <i class="fa fa-code"></i> with <i class="fa fa-heart-o pulse "></i> by <a href="https://trilby.media">Trilby Media</a>.</p>
-    </section>
-</section>
+<footer id="footer" class="site-footer">
+    <div class="container {{ grid_size }} footer-grid">
+        <div class="footer-brand">
+            <strong>Dr. Jörg Lorenz</strong>
+            <p>Sachverständigenbüro für naturschutzfachliche Gutachten, Kartierungen und ökologische Baubegleitung.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Kontakt</h3>
+            <p>
+                Siedlerstraße 22<br>
+                01665 Käbschütztal – OT Löthain<br>
+                <a href="mailto:kontakt@lorenzjoerg.de">kontakt@lorenzjoerg.de</a>
+            </p>
+        </div>
+        <div class="footer-col">
+            <h3>Seiten</h3>
+            <ul>
+                <li><a href="{{ url('profil') }}">Profil</a></li>
+                <li><a href="{{ url('galerie') }}">Galerie</a></li>
+                <li><a href="{{ url('blog') }}">Blog</a></li>
+                <li><a href="{{ url('kontakt') }}">Kontakt</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Rechtliches</h3>
+            <ul>
+                <li><a href="{{ url('impressum') }}">Impressum</a></li>
+                <li><a href="{{ url('datenschutz') }}">Datenschutzerklärung</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container {{ grid_size }}">
+            <span>© {{ "now"|date("Y") }} Dr. Jörg Lorenz</span>
+            <span>Naturschutzfachliche Gutachten aus Sachsen</span>
+        </div>
+    </div>
+</footer>

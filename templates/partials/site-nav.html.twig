@@ -1,0 +1,49 @@
+{% set current_route = page.route|trim('/') %}
+{% set is_home = page.template == 'modular' or page.header.onpage_menu %}
+{% set home = home_url|trim('/', 'right') %}
+{% set referenzen_url = page.find('/ffh') ? page.find('/ffh').url : url('referenzen') %}
+{% set profil_url = url('profil') %}
+{% set galerie_url = url('galerie') %}
+{% set blog_url = url('blog') %}
+{% set kontakt_url = url('kontakt') %}
+
+{% set items = [
+    {
+        label: 'Leistungen',
+        href: is_home ? '#leistungen' : home ~ '/#leistungen',
+        active: false
+    },
+    {
+        label: 'Profil',
+        href: is_home ? '#profil' : home ~ '/#profil',
+        active: current_route == 'profil'
+    },
+    {
+        label: 'Referenzen',
+        href: is_home ? '#referenzen' : home ~ '/#referenzen',
+        active: current_route == 'ffh' or current_route == 'referenzen'
+    },
+    {
+        label: 'Galerie',
+        href: is_home ? '#galerie' : galerie_url,
+        active: current_route == 'galerie'
+    },
+    {
+        label: 'Blog',
+        href: is_home ? '#blog' : blog_url,
+        active: current_route == 'blog' or current_route starts with 'blog/'
+    },
+    {
+        label: 'Kontakt',
+        href: is_home ? '#kontakt' : kontakt_url,
+        active: current_route == 'kontakt'
+    }
+] %}
+
+<ul class="site-nav__list{% if mobile %} site-nav__list--mobile{% endif %}">
+    {% for item in items %}
+        <li>
+            <a href="{{ item.href }}"{% if item.active %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a>
+        </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,10 @@
+{% set grid_size = theme_var('grid-size') %}
+{% set section_id = page.menu|hyphenize %}
+
+<section id="{{ section_id }}" class="section section-contact-cta">
+    <div class="container {{ grid_size }}">
+        <div class="contact-cta">
+            {{ content|raw }}
+        </div>
+    </div>
+</section>

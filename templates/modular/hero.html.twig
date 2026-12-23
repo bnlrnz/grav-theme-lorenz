@@ -2,5 +2,23 @@
 {% set hero_image = page.header.hero_image
     ? page.media[page.header.hero_image].grayscale().contrast(20).brightness(-100).colorize(0,64,0)
     : page.media.images|first.grayscale().contrast(20).brightness(-100).colorize(0,64,0) %}
+{% set logo = page.media['Logo_Juchtenkaefer_weiss_glow.png'] %}
 
-{% include 'partials/hero.html.twig' %}
+<section id="home" class="hero-home">
+    <div class="hero-home__bg" style="background-image: url('{{ hero_image.url }}');"></div>
+    <div class="hero-home__overlay"></div>
+    <div class="container {{ grid_size }} hero-home__inner">
+        <div class="hero-home__copy">
+            {{ content|raw }}
+            <div class="hero-home__actions">
+                <a class="btn btn-light btn-lg" href="#leistungen">Leistungen ansehen</a>
+                <a class="btn btn-ghost btn-lg" href="{{ url('kontakt') }}">Kontakt aufnehmen</a>
+            </div>
+        </div>
+        {% if logo %}
+        <div class="hero-home__art" aria-hidden="true">
+            <img src="{{ logo.resize(720).url }}" alt="" width="360" height="425" fetchpriority="high">
+        </div>
+        {% endif %}
+    </div>
+</section>

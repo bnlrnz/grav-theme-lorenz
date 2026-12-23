@@ -1,0 +1,50 @@
+{% extends 'partials/base.html.twig' %}
+{% set grid_size = theme_var('grid-size') %}
+
+{% block hero %}
+<section class="page-hero">
+    <div class="container {{ grid_size }}">
+        <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+            <a href="{{ home_url }}">Startseite</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ page.title }}</span>
+        </nav>
+        <h1>{{ page.title }}</h1>
+        {% if page.header.subtitle %}
+            <p class="page-hero__subtitle">{{ page.header.subtitle }}</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="contact-layout">
+    <div class="contact-main">
+        <div class="contact-intro">
+            {{ page.content|raw }}
+        </div>
+
+        <div class="contact-form-card">
+            {% include "forms/form.html.twig" %}
+        </div>
+
+        {% if page.header.privacy_note %}
+            <div class="contact-privacy">
+                {{ page.header.privacy_note|markdown(false) }}
+            </div>
+        {% endif %}
+    </div>
+
+    <aside class="contact-card">
+        <h2>Direkter Kontakt</h2>
+        <p class="contact-card__name">Dr. Jörg Lorenz</p>
+        <address>
+            Siedlerstraße 22<br>
+            01665 Käbschütztal – OT Löthain
+        </address>
+        <p class="contact-card__mail"><a href="mailto:kontakt@lorenzjoerg.de">kontakt@lorenzjoerg.de</a></p>
+        <hr>
+        <p class="contact-card__hint">Sie können mir auch direkt per E-Mail schreiben. Bitte nennen Sie Ihr Anliegen und ggf. den Ort des Vorhabens.</p>
+    </aside>
+</div>
+{% endblock %}

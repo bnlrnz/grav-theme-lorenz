@@ -1,4 +1,4 @@
-{% set body_classes = body_class(['header-fixed', 'header-animated', 'header-dark', 'header-transparent', 'sticky-footer']) %}
+{% set body_classes = body_class(['site']) %}
 {% set grid_size = theme_var('grid-size') %}
 {% set compress = theme_var('production-mode') ? '.min.css' : '.css' %}
 {% use 'blocks/base.html.twig' %}
@@ -8,11 +8,10 @@
 {% block head deferred %}
     <meta charset="utf-8" />
     <title>{% if page.title %}{{ page.title|e('html') }} | {% endif %}{{ site.title|e('html') }}</title>
-
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c2b1e">
     {% include 'partials/metadata.html.twig' %}
-
     <link rel="icon" type="image/png" href="{{ url('theme://images/favicon.png') }}" />
     <link rel="canonical" href="{{ page.url(true, true) }}" />
 {% endblock head %}
@@ -22,14 +21,13 @@
     {% if theme_var('spectre.exp') %}{% do assets.addCss('theme://css-compiled/spectre-exp'~compress) %}{% endif %}
     {% if theme_var('spectre.icons') %}{% do assets.addCss('theme://css-compiled/spectre-icons'~compress) %}{% endif %}
     {% do assets.addCss('theme://css-compiled/theme'~compress) %}
-    {% do assets.addCss('theme://css/custom.css') %}
     {% do assets.addCss('theme://css/line-awesome.min.css') %}
+    {% do assets.addCss('theme://css/custom.css') %}
 {% endblock %}
 
 {% block javascripts %}
     {% do assets.addJs('jquery', 101) %}
-    {% do assets.addJs('theme://js/jquery.treemenu.js', {group:'bottom'}) %}
-    {% do assets.addJs('theme://js/site.js', {group:'bottom'}) %}
+    {% do assets.addJs('theme://js/site.js', {group: 'bottom'}) %}
 {% endblock %}
 
 {% block assets deferred %}
@@ -38,76 +36,76 @@
 {% endblock %}
 </head>
 <body id="top" class="{% block body_classes %}{{ body_classes }}{% endblock %}">
-    <div id="page-wrapper">
+<div id="page-wrapper">
     {% block header %}
-        <section id="header" class="section">
-            <section class="container {{ grid_size }}">
-                <nav class="navbar">
-                    <section class="navbar-section logo">
-                        <a href="{{ home_url }}" class="navbar-brand mr-10">Dr. Jörg Lorenz</a>
-                    </section>
-                    <section class="navbar-section desktop-menu">
+    <header id="header" class="site-header">
+        <div class="container {{ grid_size }} header-inner">
+            <a href="{{ home_url }}" class="brand" aria-label="{{ site.title|e('html') }} – Startseite">
+                <span class="brand__name">Dr. Jörg Lorenz</span>
+                <span class="brand__tagline">Sachverständigenbüro · Naturschutzfachliche Gutachten</span>
+            </a>
 
-                        <nav class="dropmenu animated">
-                        {% block header_navigation %}
-                            {% include 'partials/navigation.html.twig' %}
-                        {% endblock %}
-                        </nav>
+            <nav class="site-nav" aria-label="Hauptnavigation">
+                {% block header_navigation %}
+                    {% include 'partials/site-nav.html.twig' %}
+                {% endblock %}
+            </nav>
 
-                        {% if config.plugins.login.enabled and grav.user.username %}
-                            <span class="login-status-wrapper"><i class="fa fa-user"></i> {% include 'partials/login-status.html.twig' ignore missing %}</span>
-                        {% endif %}
-
-                    </section>
-                </nav>
-            </section>
-        </section>
-        <div class="mobile-menu">
-            <div class="button_container" id="toggle">
-                <span class="top"></span>
-                <span class="middle"></span>
-                <span class="bottom"></span>
-            </div>
+            {% if config.plugins.login.enabled and grav.user.username %}
+                <span class="login-status-wrapper"><i class="fa fa-user"></i> {% include 'partials/login-status.html.twig' ignore missing %}</span>
+            {% endif %}
         </div>
+
+        <div class="mobile-menu">
+            <button class="nav-toggle" id="toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="overlay">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
     {% endblock %}
 
     {% block hero %}{% endblock %}
 
-        <section id="start">
+    <main id="start">
         {% block body %}
-            <section id="body-wrapper" class="section">
-                <section class="container {{ grid_size }}">
-                    {% block messages %}
-                        {% include 'partials/messages.html.twig' ignore missing %}
-                    {% endblock %}
-                    {{ block('content_surround') }}
-                </section>
-            </section>
-        {% endblock %}
-        </section>
-
-    </div>
-
-    {% block footer %}
-        {% include 'partials/footer.html.twig' %}
-    {% endblock %}
-
-    {% block mobile %}
-    <div class="mobile-container">
-        <div class="overlay" id="overlay">
-            <div class="mobile-logo">
-                {% include 'partials/logo.html.twig' with {mobile: true} %}
+        <div id="body-wrapper" class="section site-main">
+            <div class="container {{ grid_size }}">
+                {% block messages %}
+                    {% include 'partials/messages.html.twig' ignore missing %}
+                {% endblock %}
+                {{ block('content_surround') }}
             </div>
-            <nav class="overlay-menu">
-                {% include 'partials/navigation.html.twig' with {tree: true} %}
-            </nav>
+        </div>
+        {% endblock %}
+    </main>
+</div>
+
+{% block footer %}
+    {% include 'partials/footer.html.twig' %}
+{% endblock %}
+
+{% block mobile %}
+<div class="mobile-overlay" id="overlay" aria-hidden="true">
+    <div class="mobile-overlay__inner">
+        <div class="mobile-overlay__brand">
+            <strong>Dr. Jörg Lorenz</strong>
+            <span>Sachverständigenbüro für naturschutzfachliche Gutachten</span>
+        </div>
+        <nav class="mobile-nav" aria-label="Mobile Navigation">
+            {% include 'partials/site-nav.html.twig' with {mobile: true} %}
+        </nav>
+        <div class="mobile-overlay__footer">
+            <a href="{{ url('impressum') }}">Impressum</a>
+            <a href="{{ url('datenschutz') }}">Datenschutz</a>
         </div>
     </div>
-    {% endblock %}
+</div>
+{% endblock %}
 
 {% block bottom %}
     {{ assets.js('bottom')|raw }}
 {% endblock %}
-{{ cookiesnotice_markup }}
 </body>
 </html>
