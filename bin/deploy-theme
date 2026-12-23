@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "$(id -u)" -ne 0 ]; then
+  echo "Run this script with sudo." >&2
+  exit 1
+fi
+
+REPO_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+SITE_ROOT=${SITE_ROOT:-/var/www/grav}
+THEME_DIR="$SITE_ROOT/user/themes/lorenz"
+
+[ -d "$SITE_ROOT/user/themes" ] || { echo "Missing theme directory: $SITE_ROOT/user/themes" >&2; exit 1; }
+
+rsync -a --delete \
+  --exclude='.git' \
+  --exclude='bin' \
+  "$REPO_ROOT/" "$THEME_DIR/"
+
+chown -R grav:grav "$THEME_DIR"
+chmod -R u=rwX,g=rX,o= "$THEME_DIR"
+
+rm -rf "$SITE_ROOT/cache/"* "$SITE_ROOT/tmp/"*
+
+echo "Deployed Lorenz theme to $THEME_DIR and cleared cache"
