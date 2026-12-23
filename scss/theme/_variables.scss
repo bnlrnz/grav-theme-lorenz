@@ -1,5 +1,15 @@
 // Spectre Overrides
-$primary-color: #3085EE !default;
+$primary-color: #006400 !default;
+// Preserve the former theme's blue-derived shades instead of regenerating them
+// from the green primary (which produced neon greens).
+$primary-color-dark: #227ded !default;
+$primary-color-light: #5fa1f2 !default;
+$secondary-color: #e1edfd !default;
+$secondary-color-dark: #d3e5fb !default;
+$secondary-color-light: #eff5fe !default;
+$link-color: $primary-color !default;
+$link-color-dark: #126bd9 !default;
+$link-color-light: #4893f0 !default;
 $dark-color: #454d5d !default;
 $light-color: #fff !default;
 $gray-color: lighten($dark-color, 40%) !default;

@@ -1,8 +1,8 @@
-name: Quark
-slug: quark
+name: Lorenz
+slug: lorenz
 type: theme
 version: 2.1.9
-description: New Grav Default Theme
+description: Custom Quark-based theme for Dr. Jörg Lorenz
 icon: microchip
 author:
   name: Team Grav
