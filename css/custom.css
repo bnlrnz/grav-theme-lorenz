@@ -636,7 +636,9 @@ body.mobile-nav-open {
 
 .split__content {
     min-width: 0;
-    overflow-wrap: anywhere;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
 }
 
 .split__content h1 {
@@ -676,6 +678,8 @@ body.mobile-nav-open {
     font-size: 0.94rem;
     font-weight: 600;
     line-height: 1.45;
+    hyphens: auto;
+    -webkit-hyphens: auto;
 }
 
 .section-services .split__content ul li::before {
