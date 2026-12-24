@@ -1,6 +1,14 @@
 {% extends 'partials/base.html.twig' %}
 {% set grid_size = theme_var('grid-size') %}
 {% set collection = page.collection() %}
+{% set blog_url = url('blog') %}
+{% set active_tag = uri.param('tag') %}
+{% set tag_counts = {} %}
+
+{% if taxonomylist is defined %}
+    {% set taxlist = taxonomylist.getChildPagesTags(page, true) %}
+    {% set tag_counts = taxlist['tag']|default({}) %}
+{% endif %}
 
 {% block hero %}
 <section class="page-hero">
@@ -20,6 +28,32 @@
 
 {% block content %}
 <div class="blog-listing">
+    {% if tag_counts|length > 0 %}
+    <div class="tag-filter">
+        <div class="tag-filter__head">
+            <span class="eyebrow">Themen</span>
+            <a href="{{ blog_url }}" class="tag-chip tag-chip--all{{ not active_tag ? ' is-active' : '' }}">Alle Beiträge</a>
+        </div>
+        <div class="tag-cloud">
+            {% for tag, count in tag_counts %}
+                {% if (tag not in ['coleoptera', 'sachsen'] and count > 1) or tag == active_tag %}
+                    <a href="{{ blog_url|rtrim('/') }}/tag{{ config.system.param_sep }}{{ tag|url_encode }}"
+                       class="tag-chip{{ active_tag == tag ? ' is-active' : '' }}">
+                        {{ tag }} <span>{{ count }}</span>
+                    </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if active_tag %}
+        <p class="blog-listing__status">
+            Beiträge zum Thema <strong>{{ active_tag }}</strong>
+            <a href="{{ blog_url }}">Filter entfernen</a>
+        </p>
+    {% endif %}
+
     <div class="blog-grid">
         {% for child in collection %}
             {% set image = child.media.images|first %}
@@ -35,6 +69,24 @@
                     {% endif %}
                     <h2><a href="{{ child.url }}">{{ child.title }}</a></h2>
                     <p>{{ child.content|striptags|trim|slice(0, 190) }}{% if child.content|striptags|trim|length > 190 %}…{% endif %}</p>
+
+                    {% set card_tags = [] %}
+                    {% for tag in child.taxonomy.tag|default([]) %}
+                        {% if tag not in ['coleoptera', 'sachsen'] %}
+                            {% set card_tags = card_tags|merge([tag]) %}
+                        {% endif %}
+                    {% endfor %}
+                    {% if card_tags|length > 0 %}
+                    <div class="post-card__tags">
+                        {% for tag in card_tags|slice(0, 3) %}
+                            <a href="{{ blog_url|rtrim('/') }}/tag{{ config.system.param_sep }}{{ tag|url_encode }}" class="tag-chip">{{ tag }}</a>
+                        {% endfor %}
+                        {% if card_tags|length > 3 %}
+                            <span class="tag-chip tag-chip--more">+{{ card_tags|length - 3 }}</span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
                     <a href="{{ child.url }}" class="text-link">Weiterlesen <span aria-hidden="true">→</span></a>
                 </div>
             </article>
