@@ -109,10 +109,10 @@ section.section {
     margin: 0;
     font-size: 1rem;
     font-weight: 500;
-    background: rgba(8, 36, 24, 0.88);
+    background: rgba(8, 34, 23, 0.96);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     color: #fff;
     transition: background 0.25s ease;
 }
@@ -129,7 +129,7 @@ section.section {
 }
 
 #header.site-header.scrolled {
-    background: rgba(6, 28, 19, 0.97);
+    background: rgba(5, 25, 17, 0.985);
 }
 
 #header.site-header.scrolled .header-inner {
@@ -142,30 +142,36 @@ section.section {
     display: flex;
     flex-direction: column;
     gap: 0.22rem;
+    min-width: 0;
     color: #fff;
     text-decoration: none;
     line-height: 1.15;
     flex: 0 1 auto;
 }
 
-.brand:hover,
-.brand:focus {
+#header.site-header .brand,
+#header.site-header .brand:hover,
+#header.site-header .brand:focus {
     color: #fff;
     text-decoration: none;
 }
 
 .brand__name {
+    color: #fff;
     font-size: 1.14rem;
     font-weight: 700;
     letter-spacing: -0.02em;
 }
 
 .brand__tagline {
+    overflow: hidden;
+    max-width: 100%;
+    color: rgba(255, 255, 255, 0.86);
     font-size: 0.65rem;
     font-weight: 600;
     letter-spacing: 0.13em;
+    text-overflow: ellipsis;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.62);
     white-space: nowrap;
 }
 
@@ -188,27 +194,27 @@ section.section {
     margin: 0;
 }
 
-.site-nav__list a {
+#header.site-header .site-nav__list a {
     display: block;
     padding: 0.55rem 0.8rem;
     border-radius: 999px;
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(255, 255, 255, 0.96);
     font-size: 0.92rem;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
     transition: background 0.2s ease, color 0.2s ease;
     white-space: nowrap;
 }
 
-.site-nav__list a:hover,
-.site-nav__list a.is-active {
+#header.site-header .site-nav__list a:hover,
+#header.site-header .site-nav__list a.is-active {
     color: #fff;
-    background: rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.15);
     text-decoration: none;
 }
 
 .login-status-wrapper {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.92);
     font-size: 0.82rem;
     white-space: nowrap;
 }
@@ -361,6 +367,7 @@ body.mobile-nav-open {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    max-width: 100%;
     padding: 0.75rem 1.35rem;
     border: 1px solid transparent;
     border-radius: 999px;
@@ -368,6 +375,8 @@ body.mobile-nav-open {
     font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.2;
+    white-space: normal;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
@@ -627,6 +636,7 @@ body.mobile-nav-open {
 
 .split__content {
     min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .split__content h1 {
@@ -1679,8 +1689,19 @@ body.lightbox-open {
     display: grid;
     grid-template-columns: 1.5fr 1.2fr 0.8fr 0.8fr;
     gap: 2.5rem;
+    min-width: 0;
     padding-top: 3.8rem;
     padding-bottom: 3rem;
+}
+
+.site-footer .footer-grid > * {
+    min-width: 0;
+}
+
+.footer-col p,
+.footer-col a,
+.footer-brand p {
+    overflow-wrap: anywhere;
 }
 
 .footer-brand strong {
@@ -1757,7 +1778,7 @@ body.lightbox-open {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .footer-grid {
+    .site-footer .footer-grid {
         grid-template-columns: 1.4fr 1.2fr 0.9fr 0.9fr;
         gap: 2rem;
     }
@@ -1770,6 +1791,10 @@ body.lightbox-open {
 
     #header .mobile-menu {
         display: block;
+    }
+
+    .brand {
+        max-width: calc(100% - 64px);
     }
 
     .hero-home {
@@ -1833,7 +1858,7 @@ body.lightbox-open {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .footer-grid {
+    .site-footer .footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 2rem;
     }
@@ -1924,7 +1949,7 @@ body.lightbox-open {
         padding-bottom: 2.8rem;
     }
 
-    .footer-grid {
+    .site-footer .footer-grid {
         grid-template-columns: minmax(0, 1fr);
         padding-top: 3rem;
     }
