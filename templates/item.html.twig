@@ -36,11 +36,25 @@
 </article>
 
 {% set related_list = [] %}
+{% set related_paths = [] %}
 {% if related_pages is defined and related_pages|length > 0 %}
-    {% for related_path, score in related_pages|slice(0, 4) %}
-        {% set related = grav['pages'].get(related_path) %}
-        {% if related and related.path != page.path %}
-            {% set related_list = related_list|merge([related]) %}
+    {% for related_path, score in related_pages %}
+        {% if related_list|length < 4 %}
+            {% set related = grav['pages'].get(related_path) %}
+            {% if related and related.path != page.path and related.path not in related_paths %}
+                {% set related_list = related_list|merge([related]) %}
+                {% set related_paths = related_paths|merge([related.path]) %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+{# Always show a useful reading list: fill any remaining slots with recent posts. #}
+{% if related_list|length < 4 and blog %}
+    {% for post in blog.collection() %}
+        {% if related_list|length < 4 and post.path != page.path and post.path not in related_paths %}
+            {% set related_list = related_list|merge([post]) %}
+            {% set related_paths = related_paths|merge([post.path]) %}
         {% endif %}
     {% endfor %}
 {% endif %}
