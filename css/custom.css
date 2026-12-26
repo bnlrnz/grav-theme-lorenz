@@ -1980,6 +1980,10 @@ body.lightbox-open {
     text-decoration: none;
 }
 
+.footer-col ul a {
+    white-space: nowrap;
+}
+
 .footer-col a:hover,
 .footer-brand a:hover {
     color: #fff;
